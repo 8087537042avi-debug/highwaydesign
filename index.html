@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <title>Highway Design Suite | Step-by-Step IRC Engineering Workspace</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">HD</div>
+      <div><b>HIGHWAY DESIGN</b><small>IRC STEP-BY-STEP</small></div>
+    </div>
+
+    <div class="side-label">1. INITIALIZATION</div>
+    <button class="nav active" id="nav-project" data-view="project"><span>1. Project Setup</span><em class="step-badge" id="badge-project">OPEN</em></button>
+
+    <div class="side-label">2. MANDATORY GEOMETRY</div>
+    <button class="nav locked" id="nav-camber" data-view="camber"><span>2A. Camber Design</span><em class="step-badge" id="badge-camber">LOCKED</em></button>
+    <button class="nav locked" id="nav-cross" data-view="cross"><span>2B. Cross Section</span><em class="step-badge" id="badge-cross">LOCKED</em></button>
+    <button class="nav locked" id="nav-ssd" data-view="ssd"><span>3A. Stopping SD (SSD)</span><em class="step-badge" id="badge-ssd">LOCKED</em></button>
+    <button class="nav locked" id="nav-osd" data-view="osd"><span>3B. Overtaking SD (OSD)</span><em class="step-badge" id="badge-osd">LOCKED</em></button>
+
+    <div class="side-label">3. OPTIONAL CURVES (IF NEEDED)</div>
+    <button class="nav locked" id="nav-curveGate" data-view="curveGate"><span>4. Curve &amp; Grade Check</span><em class="step-badge" id="badge-curveGate">LOCKED</em></button>
+    <button class="nav locked" id="nav-superelevation" data-view="superelevation"><span>4A. Superelevation</span><em class="step-badge" id="badge-superelevation">LOCKED</em></button>
+    <button class="nav locked" id="nav-widening" data-view="widening"><span>4B. Extra Widening</span><em class="step-badge" id="badge-widening">LOCKED</em></button>
+    <button class="nav locked" id="nav-transition" data-view="transition"><span>4C. Transition Curve</span><em class="step-badge" id="badge-transition">LOCKED</em></button>
+    <button class="nav locked" id="nav-gradeComp" data-view="gradeComp"><span>4D. Grade Compensation</span><em class="step-badge" id="badge-gradeComp">LOCKED</em></button>
+    <button class="nav locked" id="nav-vertical" data-view="vertical"><span>5. Vertical Curve</span><em class="step-badge" id="badge-vertical">LOCKED</em></button>
+
+    <div class="side-label">4. FINAL DELIVERABLES</div>
+    <button class="nav locked" id="nav-drawings" data-view="drawings"><span>6A. CAD Drawings</span><em class="step-badge" id="badge-drawings">LOCKED</em></button>
+    <button class="nav locked" id="nav-reports" data-view="reports"><span>6B. Official Report</span><em class="step-badge" id="badge-reports">LOCKED</em></button>
+
+    <div class="sidebar-foot"><span class="dot"></span> Sequential Gate Active</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow" id="stepTrackerEyebrow">STEP 1 OF 6 · PROJECT INITIALIZATION</div>
+        <h1 id="pageTitle">1. Project Setup &amp; Saved Projects</h1>
+      </div>
+      <div class="top-actions">
+        <span class="standard-chip" id="activeProjectChip">No Active Project</span>
+        <button class="secondary" type="button" onclick="startNewProjectForm()">＋ New Project</button>
+      </div>
+    </header>
+
+    <!-- STEP 1: PROJECT SETUP -->
+    <section id="project" class="view active">
+      <div class="form-layout">
+        <form id="projectForm" class="panel">
+          <input type="hidden" id="editingProjectId" value="">
+          <h4>Step 1: Define Highway Project Parameters</h4>
+          <p class="muted" style="margin-bottom:12px">Select Road Category and Terrain to auto-fill IRC defaults. Saving unlocks Step 2 (Camber &amp; Cross Section).</p>
+
+          <label>Project name
+            <input id="projectName" required placeholder="e.g. Two-Laning of Parli-Gangakhed Road">
+          </label>
+
+          <div class="two-col">
+            <label>Project location
+              <input id="location" value="Parli-Vai, Maharashtra">
+            </label>
+            <label>Client / Authority
+              <input id="client" value="State PWD / MoRTH">
+            </label>
+          </div>
+
+          <div class="two-col">
+            <label>Road category
+              <select id="road" onchange="applyAutoProjectDefaults()">
+                <option value="Two-lane Highway">Two-lane Highway</option>
+                <option value="Four-lane National Highway">Four-lane National Highway</option>
+                <option value="Six-lane Highway">Six-lane Highway</option>
+                <option value="Expressway">Expressway</option>
+                <option value="Urban Road">Urban Road</option>
+              </select>
+            </label>
+            <label>Terrain classification
+              <select id="terrain" onchange="applyAutoProjectDefaults()">
+                <option value="Plain">Plain</option>
+                <option value="Rolling">Rolling</option>
+                <option value="Mountainous">Mountainous</option>
+                <option value="Steep">Steep</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="two-col">
+            <label>Design speed V (km/h) — Auto
+              <input id="speed" type="number" min="20" max="140" value="100" required>
+            </label>
+            <label>Governing standard — Auto
+              <select id="standard">
+                <option value="IRC:73 / IRC:38 / MoRTH Specifications">IRC:73 / IRC:38 / MoRTH Specifications</option>
+                <option value="IRC:SP:84 (Four-Laning)">IRC:SP:84 (Four-Laning)</option>
+                <option value="IRC:SP:87 (Six-lane Highway)">IRC:SP:87 (Six-lane Highway)</option>
+                <option value="IRC:SP:99 (Expressways)">IRC:SP:99 (Expressways)</option>
+                <option value="IRC:86 (Urban Roads)">IRC:86 (Urban Roads)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="two-col">
+            <label>Designed by (Engineer)
+              <input id="engineerName" value="Avinash">
+            </label>
+            <label>Checked / Approved by
+              <input id="reviewerName" value="Senior Highway Engineer">
+            </label>
+          </div>
+
+          <label>Contract / Chainage reference
+            <textarea id="contract" rows="2" placeholder="Optional package or chainage details"></textarea>
+          </label>
+
+          <button class="primary" type="submit">Save &amp; Proceed to Step 2 (Camber) →</button>
+        </form>
+
+        <aside class="panel project-preview">
+          <div class="eyebrow">SAVED PROJECTS WORKSPACE</div>
+          <div id="savedProjectsPanel" style="margin-top:10px"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STEP 2A: CAMBER DESIGN -->
+    <section id="camber" class="view">
+      <div class="single-tab-layout">
+        <div class="panel">
+          <div class="eyebrow">STEP 2A · TRANSVERSE DRAINAGE SLOPE</div>
+          <h4>Camber (Crown Height) Design</h4>
+          <p class="muted">Mandatory first geometric step. Defines the crown height required to drain surface rainwater.</p>
+
+          <div class="two-col">
+            <label>Carriageway width W (m) — Auto<input id="camWidth" type="number" step="0.1" value="7.0" oninput="previewCamber()"></label>
+            <label>Surface &amp; Rainfall Camber (1 in n) — Auto
+              <select id="camSlopeN" onchange="previewCamber()">
+                <option value="50">1 in 50 (2.0%) — Heavy Rain / High Bituminous / CC</option>
+                <option value="60">1 in 60 (1.7%) — Low Rain / High Bituminous / CC</option>
+                <option value="40">1 in 40 (2.5%) — Thin Bituminous (Heavy Rain)</option>
+                <option value="33">1 in 33 (3.0%) — WBM / Gravel (Heavy Rain)</option>
+              </select>
+            </label>
+          </div>
+
+          <div style="margin-top:14px;display:flex;gap:10px">
+            <button class="primary" type="button" onclick="confirmCamber()">Confirm Camber &amp; Unlock Step 2B →</button>
+          </div>
+        </div>
+        <div class="panel" id="camResult"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2B: CROSS SECTION -->
+    <section id="cross" class="view">
+      <div class="single-tab-layout">
+        <div class="panel">
+          <div class="eyebrow">STEP 2B · FORMATION WIDTH &amp; SHOULDERS</div>
+          <h4>Typical Roadway Cross Section</h4>
+          <p class="muted">Carriageway width and camber are inherited from Step 2A. Add paved and earthen shoulder widths (IRC min shoulder = 2.5 m total each side).</p>
+
+          <div class="two-col">
+            <label>Carriageway width (m) — Locked to Step 2A<input id="csCarriageway" type="number" step="0.1" readonly></label>
+            <label>Camber (%) — Locked to Step 2A<input id="csCamberPct" type="number" step="0.1" readonly></label>
+          </div>
+          <div class="two-col">
+            <label>Paved shoulder each side (m)<input id="csPavedShoulder" type="number" step="0.1" value="1.5" oninput="previewCrossSection()"></label>
+            <label>Earthen shoulder each side (m)<input id="csEarthenShoulder" type="number" step="0.1" value="1.0" oninput="previewCrossSection()"></label>
+          </div>
+
+          <div style="margin-top:14px">
+            <button class="primary" type="button" onclick="confirmCrossSection()">Confirm Cross Section &amp; Unlock Step 3A (SSD) →</button>
+          </div>
+        </div>
+        <div class="panel" id="csOutput"></div>
+      </div>
+    </section>
+
+    <!-- STEP 3A: STOPPING SIGHT DISTANCE (SSD) -->
+    <section id="ssd" class="view">
+      <div class="single-tab-layout">
+        <div class="panel">
+          <div class="eyebrow">STEP 3A · MANDATORY SIGHT DISTANCE</div>
+          <h4>Stopping Sight Distance (SSD)</h4>
+          <p class="muted">Required at every point along the highway so a vehicle can stop safely without collision.</p>
+
+          <div class="two-col">
+            <label>Design speed V (km/h)<input id="ssdSpeed" type="number" step="1" oninput="previewSSD()"></label>
+            <label>Driver reaction time t (s) [IRC = 2.5 s]<input id="ssdTime" type="number" step="0.1" value="2.5" oninput="previewSSD()"></label>
+          </div>
+          <div class="two-col">
+            <label>Longitudinal friction f — Auto<input id="ssdFriction" type="number" step="0.01" value="0.35" oninput="previewSSD()"></label>
+            <label>Longitudinal gradient % (+up / -down)<input id="ssdGrade" type="number" step="0.1" value="0" oninput="previewSSD()"></label>
+          </div>
+
+          <div style="margin-top:14px">
+            <button class="primary" type="button" onclick="confirmSSD()">Confirm SSD &amp; Proceed to Next Step →</button>
+          </div>
+        </div>
+        <div class="panel" id="ssdResult"></div>
+      </div>
+    </section>
+
+    <!-- STEP 3B: OVERTAKING SIGHT DISTANCE (OSD) -->
+    <section id="osd" class="view">
+      <div class="single-tab-layout">
+        <div class="panel">
+          <div class="eyebrow">STEP 3B · PASSING SIGHT DISTANCE</div>
+          <h4>Overtaking Sight Distance (OSD)</h4>
+          <p class="muted">Calculated for undivided / two-lane highways where slow vehicles are overtaken against opposing traffic.</p>
+
+          <div class="two-col">
+            <label>Design speed V (km/h)<input id="osdSpeed" type="number" step="1" oninput="autoSetSlowSpeed(this.value); previewOSD()"></label>
+            <label>Overtaken vehicle speed V<sub>b</sub> (km/h) [V - 16]<input id="osdSlowSpeed" type="number" step="1" oninput="previewOSD()"></label>
+          </div>
+          <div class="two-col">
+            <label>Overtaking acceleration a (m/s²) — Auto<input id="osdAccel" type="number" step="0.05" oninput="previewOSD()"></label>
+            <label>Traffic operation<select id="osdType" onchange="previewOSD()"><option value="two">Two-way traffic (Single/2-Lane)</option><option value="one">One-way traffic</option></select></label>
+          </div>
+
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="primary" type="button" onclick="confirmOSD()">Confirm OSD &amp; Unlock Step 4 →</button>
+            <button class="secondary" type="button" onclick="skipOSD()">Not Required in this Stretch (Skip to Step 4) →</button>
+          </div>
+        </div>
+        <div class="panel" id="osdResult"></div>
+      </div>
+    </section>
+
+    <!-- STEP 4: CURVE & GRADE APPLICABILITY GATE -->
+    <section id="curveGate" class="view">
+      <div class="panel" style="max-width:860px">
+        <div class="eyebrow">STEP 4 · SITE ALIGNMENT CONDITIONS</div>
+        <h4>Does this Highway Section have Horizontal Curves or Steep Gradients?</h4>
+        <p class="muted">Curves and superelevation are not present everywhere. Select only what actually exists in your alignment so unnecessary modules are skipped.</p>
+
+        <div class="two-col" style="margin-top:16px">
+          <div class="panel" style="background:#f8fafc">
+            <div class="eyebrow">CONDITION A · HORIZONTAL CURVE</div>
+            <label>Is there a Horizontal Curve?
+              <select id="hasHorizontalCurve" onchange="toggleGateFields()">
+                <option value="yes">Yes — Alignment has a Horizontal Curve</option>
+                <option value="no">No — Straight Alignment (Skip Curve Modules)</option>
+              </select>
+            </label>
+            <div id="gateCurveFields">
+              <label>Horizontal Curve Radius R (m)
+                <input id="gateRadius" type="number" step="5" value="250">
+              </label>
+            </div>
+          </div>
+
+          <div class="panel" style="background:#f8fafc">
+            <div class="eyebrow">CONDITION B · LONGITUDINAL GRADIENT</div>
+            <label>Is there a Gradient / Grade Change?
+              <select id="hasGradient" onchange="toggleGateFields()">
+                <option value="no">No — Flat / Level Section (≤ 4%)</option>
+                <option value="yes">Yes — Steep Gradient (&gt; 4%) or Vertical Curve</option>
+              </select>
+            </label>
+            <div id="gateGradeFields" style="display:none">
+              <label>Applied Gradient (%)
+                <input id="gateGrade" type="number" step="0.1" value="5.5">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="gateSummaryBox" class="notice" style="margin-top:16px"></div>
+
+        <div style="margin-top:16px">
+          <button class="primary" type="button" onclick="applyAlignmentGate()">Lock Conditions &amp; Open Next Applicable Step →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4A: SUPERELEVATION (SEPARATE TAB) -->
+    <section id="superelevation" class="view">
+      <div class="single-tab-layout">
+        <div class="panel">
+          <div class="eyebrow">STEP 4A · HORIZONTAL CURVE BANKING</div>
+          <h4>Superelevation (e) Design — IRC 3-Step Method</h4>
+          <p class="muted">Evaluates 75% design speed first. If calculated e ≤ normal camber, superelevation is not needed and normal camber is retained.</p>
+
+          <div class="two-col">
+            <label>Design speed V (km/h)<input id="seSpeed" type="number" step="1" oninput="previewSuperelevation()"></label>
+            <label>Curve radius R (m)<input id="seRadius" type="number" step="1" oninput="previewSuperelevation()"></label>
+          </div>
+          <div class="two-col">
+            <label>Max lateral friction f [IRC = 0.15]<input id="seFriction" type="number" step="0.01" value="0.15" oninput="previewSuperelevation()"></label>
+            <label>Max superelevation e<sub>max</sub><input id="seEMax" type="number" step="0.01" value="0.07" oninput="previewSuperelevation()"></label>
+          </div>
+
+          <div style="margin-top:14px">
+            <button class="primary" type="button" onclick="confirmSuperelevation()">Confirm Superelevation &amp; Proceed →</button>
+          </div>
+        </div>
+        <div class="panel" id="seResult"></div>
+      </div>
+    </section>
+
+    <!-- STEP 4B: EXTRA WIDENING (SEPARATE TAB) -->
+    <section id="widening" class="view">
+      <div class="single-tab-layout">
+        <div class="panel">
+          <div class="eyebrow">STEP 4B · CURVE PAVEMENT WIDENING</div>
+          <h4>Extra Widening on Horizontal Curve (W<sub>e</sub>)</h4>
+          <p class="muted">Computes mechanical off-tracking widening (W<sub>m</sub>) and psychological widening (W<sub>ps</sub>) for curves with R ≤ 300 m.</p>
+
+          <div class="two-col">
+            <label>Number of lanes (n)<input id="ewLanes" type="number" step="1" oninput="previewExtraWidening()"></label>
+            <label>Design wheelbase l (m) [IRC = 6.1 m]<input id="ewWheelbase" type="number" step="0.1" value="6.1" oninput="previewExtraWidening()"></label>
+          </div>
+          <div class="two-col">
+            <label>Curve radius R (m)<input id="ewRadius" type="number" step="1" oninput="previewExtraWidening()"></label>
+            <label>Design speed V (km/h)<input id="ewSpeed" type="number" step="1" oninput="previewExtraWidening()"></label>
+          </div>
+
+          <div style="margin-top:14px">
+            <button class="primary" type="button" onclick="confirmExtraWidening()">Confirm Extra Widening &amp; Proceed →</button>
+          </div>
+        </div>
+        <div class="panel" id="ewResult"></div>
+      </div>
+    </section>
+
+    <!-- STEP 4C: TRANSITION CURVE (SEPARATE TAB) -->
+    <section id="transition" class="view">
+      <div class="single-tab-layout">
+        <div class="panel">
+          <div class="eyebrow">STEP 4C · SPIRAL TRANSITION</div>
+          <h4>Transition Curve Length (L<sub>s</sub>) &amp; Shift (S)</h4>
+          <p class="muted">Automatically uses Superelevation (e) from Step 4A and Extra Widening (W<sub>e</sub>) from Step 4B.</p>
+
+          <div class="two-col">
+            <label>Design speed V (km/h)<input id="tcSpeed" type="number" step="1" oninput="previewTransitionCurve()"></label>
+            <label>Curve radius R (m)<input id="tcRadius" type="number" step="1" oninput="previewTransitionCurve()"></label>
+          </div>
+          <div class="two-col">
+            <label>Design Superelevation e — Auto<input id="tcSuper" type="number" step="0.0001" oninput="previewTransitionCurve()"></label>
+            <label>Widened Width W + W<sub>e</sub> (m) — Auto<input id="tcWidth" type="number" step="0.01" oninput="previewTransitionCurve()"></label>
+          </div>
+          <div class="two-col">
+            <label>Rate of change N (1 in N)<input id="tcRateN" type="number" step="10" value="150" oninput="previewTransitionCurve()"></label>
+            <label>Pavement rotation<select id="tcRotation" onchange="previewTransitionCurve()"><option value="center">About Centreline</option><option value="inner">About Inner Edge</option></select></label>
+          </div>
+
+          <div style="margin-top:14px">
+            <button class="primary" type="button" onclick="confirmTransitionCurve()">Confirm Transition Curve &amp; Proceed →</button>
+          </div>
+        </div>
+        <div class="panel" id="tcResult"></div>
+      </div>
+    </section>
+
+    <!-- STEP 4D: GRADE COMPENSATION (SEPARATE TAB) -->
+    <section id="gradeComp" class="view">
+      <div class="single-tab-layout">
+        <div class="panel">
+          <div class="eyebrow">STEP 4D · HILL ROAD CURVE GRADE REDUCTION</div>
+          <h4>Grade Compensation on Horizontal Curve</h4>
+          <p class="muted">Applicable only when longitudinal gradient exceeds 4% on a horizontal curve (IRC rule: min of (30+R)/R and 75/R, compensated grade ≥ 4%).</p>
+
+          <div class="two-col">
+            <label>Original gradient (%)<input id="gcGrade" type="number" step="0.1" oninput="previewGradeComp()"></label>
+            <label>Curve radius R (m)<input id="gcRadius" type="number" step="1" oninput="previewGradeComp()"></label>
+          </div>
+
+          <div style="margin-top:14px">
+            <button class="primary" type="button" onclick="confirmGradeComp()">Confirm Grade Compensation &amp; Proceed →</button>
+          </div>
+        </div>
+        <div class="panel" id="gcResult"></div>
+      </div>
+    </section>
+
+    <!-- STEP 5: VERTICAL CURVE (SUMMIT & VALLEY - SEPARATE TAB) -->
+    <section id="vertical" class="view">
+      <div class="single-tab-layout">
+        <div class="panel">
+          <div class="eyebrow">STEP 5 · VERTICAL PROFILE ALIGNMENT</div>
+          <h4>Vertical Curve Design (Summit / Valley Curve)</h4>
+          <p class="muted">Required only where two different longitudinal grades intersect. Uses SSD from Step 3A automatically.</p>
+
+          <label>Is a Vertical Curve needed at grade intersection?
+            <select id="vcNeeded" onchange="previewVerticalCurve()">
+              <option value="yes">Yes — Design Summit / Valley Curve</option>
+              <option value="no">No — Uniform Grade (Skip to Final Report)</option>
+            </select>
+          </label>
+
+          <div id="vcInputs">
+            <div class="two-col">
+              <label>Incoming Grade n<sub>1</sub> (% e.g. +3.0 or -2.5)<input id="vcN1" type="number" step="0.1" value="3.0" oninput="previewVerticalCurve()"></label>
+              <label>Outgoing Grade n<sub>2</sub> (% e.g. -2.5 or +3.0)<input id="vcN2" type="number" step="0.1" value="-2.5" oninput="previewVerticalCurve()"></label>
+            </div>
+            <div class="two-col">
+              <label>Sight Distance S (m) — Auto from Step 3A<input id="vcSD" type="number" step="0.1" oninput="previewVerticalCurve()"></label>
+              <label>Design Speed V (km/h)<input id="vcSpeed" type="number" step="1" oninput="previewVerticalCurve()"></label>
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <button class="primary" type="button" onclick="confirmVerticalCurve()">Complete Design &amp; Unlock Final Report →</button>
+          </div>
+        </div>
+        <div class="panel" id="vcResult"></div>
+      </div>
+    </section>
+
+    <!-- STEP 6A: AUTO CAD DRAWINGS -->
+    <section id="drawings" class="view">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">STEP 6A · TECHNICAL CAD SCHEMATICS</div>
+          <h3>Consolidated Engineering Drawings</h3>
+          <p class="muted">Only the drawings for completed &amp; applicable steps in this project appear here.</p>
+        </div>
+        <button class="primary small" type="button" onclick="showView('reports')">Proceed to Official Report →</button>
+      </div>
+      <div id="consolidatedDrawings" class="module-grid"></div>
+    </section>
+
+    <!-- STEP 6B: OFFICIAL REPORT -->
+    <section id="reports" class="view">
+      <div class="section-head no-print">
+        <div>
+          <div class="eyebrow">STEP 6B · OFFICIAL SUBMISSION DOCUMENT</div>
+          <h3>Engineering Design Report</h3>
+          <p class="muted">Complete summary of all verified steps and CAD schematics ready for PDF export.</p>
+        </div>
+        <button class="primary" type="button" onclick="window.print()">Print / Save Official PDF</button>
+      </div>
+      <div id="professionalReportSheet" class="report-sheet"></div>
+    </section>
+
+    <footer class="no-print">HIGHWAY DESIGN SUITE · Step-by-Step IRC + MoRTH Engineering System</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
